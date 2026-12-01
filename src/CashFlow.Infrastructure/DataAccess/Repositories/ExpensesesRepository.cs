@@ -4,7 +4,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CashFlow.Infrastructure.DataAccess.Repositories;
 
-internal class ExpensesRepository(CashFlowDbContext dbContext) : IExpensesReadOnlyRepository, IExpensesWriteOnlyRepository, IExpensesDeleteOnlyRepository
+internal class ExpensesesRepository(CashFlowDbContext dbContext) : IExpensesReadOnlyRepository, 
+    IExpensesWriteOnlyRepository, IExpensesDeleteOnlyRepository, IExpensesUpdateOnlyRepository
 {
     public async Task Add(Expense expense)
     {
@@ -17,9 +18,14 @@ internal class ExpensesRepository(CashFlowDbContext dbContext) : IExpensesReadOn
   
     }
 
-    public async Task<Expense?> GetById(long id)
+    async Task<Expense?> IExpensesReadOnlyRepository.GetById(long id)
     {
         return await dbContext.Expenses.AsNoTracking().FirstOrDefaultAsync(expense => expense.Id == id);
+    }
+    
+    async Task<Expense?> IExpensesUpdateOnlyRepository.GetById(long id)
+    {
+        return await dbContext.Expenses.FirstOrDefaultAsync(expense => expense.Id == id);
     }
 
     public async Task<bool> Delete(long id)
@@ -33,5 +39,10 @@ internal class ExpensesRepository(CashFlowDbContext dbContext) : IExpensesReadOn
         
         dbContext.Expenses.Remove(result);
         return true;
+    }
+
+    public void Update(Expense expense)
+    {
+        dbContext.Expenses.Update(expense);
     }
 }

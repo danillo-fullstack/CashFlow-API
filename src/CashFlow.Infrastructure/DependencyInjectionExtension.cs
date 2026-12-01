@@ -19,9 +19,10 @@ public static class DependencyInjectionExtension
     private static void AddRepositories(IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork, UnitOfWork>();
-        services.AddScoped<IExpensesReadOnlyRepository, ExpensesRepository>();
-        services.AddScoped<IExpensesWriteOnlyRepository, ExpensesRepository>();
-        services.AddScoped<IExpensesDeleteOnlyRepository, ExpensesRepository>();
+        services.AddScoped<IExpensesReadOnlyRepository, ExpensesesRepository>();
+        services.AddScoped<IExpensesWriteOnlyRepository, ExpensesesRepository>();
+        services.AddScoped<IExpensesDeleteOnlyRepository, ExpensesesRepository>();
+        services.AddScoped<IExpensesUpdateOnlyRepository, ExpensesesRepository>();
     }
 
     private static void AddDbContext(IServiceCollection services, IConfiguration configuration)

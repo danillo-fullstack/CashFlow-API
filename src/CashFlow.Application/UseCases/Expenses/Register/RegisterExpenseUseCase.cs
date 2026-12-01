@@ -12,7 +12,7 @@ public class RegisterExpenseUseCase(IExpensesWriteOnlyRepository repository,
                                     IUnitOfWork unitOfWork,
                                     IMapper mapper) : IRegisterExpenseUseCase
 {
-    public async Task<ResponseRegisteredExpenseJson> Execute(RequestRegisterExpenseJson request)
+    public async Task<ResponseRegisteredExpenseJson> Execute(RequestExpenseJson request)
     {
         Validate(request);
 
@@ -24,7 +24,7 @@ public class RegisterExpenseUseCase(IExpensesWriteOnlyRepository repository,
         return mapper.Map<ResponseRegisteredExpenseJson>(entity);
     }
 
-    private void Validate(RequestRegisterExpenseJson request)
+    private void Validate(RequestExpenseJson request)
     {
         var validator = new ExpenseValidator();
         var result = validator.Validate(request);

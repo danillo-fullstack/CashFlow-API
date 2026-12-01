@@ -6,9 +6,9 @@ namespace CommonTestUtilities.Requests;
 
 public abstract class RequestRegisterExpenseJsonBuilder
 {
-    public static RequestRegisterExpenseJson Build()
+    public static RequestExpenseJson Build()
     {
-        return new Faker<RequestRegisterExpenseJson>()
+        return new Faker<RequestExpenseJson>()
             .RuleFor(request => request.Title, faker => faker.Commerce.ProductName())
             .RuleFor(request => request.Description, faker => faker.Commerce.ProductDescription())
             .RuleFor(request => request.Date, faker => faker.Date.Past())
