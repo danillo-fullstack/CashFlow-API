@@ -26,7 +26,7 @@ public class RegisterExpenseUseCase(IExpensesWriteOnlyRepository repository,
 
     private void Validate(RequestRegisterExpenseJson request)
     {
-        var validator = new RegisterExpenseValidator();
+        var validator = new ExpenseValidator();
         var result = validator.Validate(request);
 
         if (!result.IsValid)
